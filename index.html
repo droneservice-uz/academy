@@ -2,6 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Drone Service Academy — dron uchuvchisi bo'ling</title>
 <meta name="description" content="Drone Service Academy: yangi guruhga qabul ochiq. Noldan o'rgatamiz, dalada amaliy mashg'ulot, sertifikatga ega uchuvchiga aylaning. Ism va raqamingizni qoldiring.">
 <meta property="og:title" content="Drone Service Academy — yangi guruhga qabul ochiq">
@@ -58,7 +59,7 @@ body{padding-bottom:84px}
 footer{text-align:center;font-size:12px;color:var(--t500);margin-top:22px}
 footer a{text-decoration:underline}
 @media (min-width:700px){.page{padding-top:20px}}
-body.sent .hero,body.sent .ben,body.sent .or,body.sent .row2,body.sent footer,body.sent .dock,body.sent .top{display:none!important}body.sent .page{min-height:100vh;display:flex;align-items:center;justify-content:center}body.sent .wrap{width:100%}body.sent .card{margin:0}
+body.sent .hero,body.sent .ben,body.sent .or,body.sent .row2,body.sent footer,body.sent .dock,body.sent .top{display:none!important}body.sent .page{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 0}body.sent .wrap{width:100%}body.sent .card{margin:0}
 </style>
 </head>
 <body>
@@ -144,7 +145,7 @@ form.addEventListener("submit", async e => {
     manba: "academy sahifa" + (new URLSearchParams(location.search).get("utm_source") ? " · " + new URLSearchParams(location.search).get("utm_source") : "")
   };
   $("#fSend").disabled = true; msg.className = "msg"; msg.textContent = "Yuborilmoqda… (bir necha soniya)";
-  const ok = () => { form.style.display = "none"; $("#done").style.display = "block"; document.body.classList.add("sent"); scrollTo(0, 0); };
+  const ok = () => { form.style.display = "none"; $("#done").style.display = "block"; if (document.activeElement) document.activeElement.blur(); document.body.classList.add("sent"); setTimeout(() => scrollTo(0, 0), 50); };
   const fail = () => { $("#fSend").disabled = false; msg.className = "msg err"; msg.textContent = "Internet bilan muammo. Qayta urinib ko'ring yoki qo'ng'iroq qiling."; };
   if (window.google && google.script && google.script.run) { google.script.run.withSuccessHandler(ok).withFailureHandler(fail).saqlaSahifadan(data); return; }
   try { await fetch(CONFIG.sheets_url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }); ok(); } catch (err) { fail(); }
